@@ -2,7 +2,7 @@
 
 This repository holds reusable Rust mechanics. Read [README.md](README.md) for its current packages and checks. Each package lives under `crates/`, with tests under its `tests/` folder. Run the affected package’s tests and the checks listed in the README, then run the consumer tests when extracting or changing shared behavior.
 
-Keep product policy, domain types and stores with their consumers. Move the implementation and its callers together; an extraction is unfinished while donors still maintain another copy. Preserve differences in caller behavior explicitly. The machine’s global agent entry supplies the shared working contract.
+Keep product policy, domain types and stores with their consumers. Move the implementation and its callers together; an extraction is unfinished while a repository the code came from still maintains another copy. Preserve differences in caller behavior explicitly. The machine’s global agent entry supplies the shared working contract.
 
 ## Shared repository rules
 

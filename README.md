@@ -1,6 +1,6 @@
 # rtepl-common
 
-Small Rust libraries shared by products that need the same mechanics. Each consumer keeps its own data, rules and runtime. `rtepl-repository` inventories source files, checks local Cargo dependencies and inspects production Rust syntax. `rtepl-filesystem` supplies Unix file observations and read-only opening without following a final symbolic link. Consumers supply their own policy.
+Small Rust libraries shared by products that need the same mechanics. Each consumer keeps its own data, rules and runtime. `rtepl-repository` inventories source files, checks local Cargo dependencies and inspects production Rust syntax. `rtepl-filesystem` supplies Unix file observations and read-only opening without following a final symbolic link.
 
 Pale, Gazette and Weave use `rtepl-repository` in their repository checks, and Pale and Gazette open files through `rtepl-filesystem`. RawThoughts Enterprises Private Limited (RTEPL) builds those products and maintains these libraries. Neither crate is published to a registry: a consumer adds the one it needs as a Git dependency on this repository, pinned to a full commit.
 
@@ -16,7 +16,11 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
 ```
 
-The last command builds the API reference under `target/doc/`, which stays out of Git. This README is the manual: the paragraphs below say what each library does and what it leaves to its caller.
+The last command builds the API reference under `target/doc/`, which stays out of Git.
+
+## What each library does
+
+This README is the manual: the paragraphs below say what each library does and what it leaves to its caller.
 
 The source inventory reports symbolic links without traversing directory entries through them. Callers choose which entries they read and apply their own dependency, naming and layout rules. It is an inventory helper; use a confined filesystem reader when a security-sensitive operation must resist concurrent filesystem changes.
 
